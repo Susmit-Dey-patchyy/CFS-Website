@@ -44,7 +44,7 @@ window.GYM_CONFIG = {
   plans: [
     {name:'Monthly',price:600,period:'/ month',feeNote:'First month: ₹1,000 including ₹400 one-time admission. Then ₹600/month.',features:['Gym access','One-time admission fee ₹400','₹600/month from month two'],message:'I’m interested in the Monthly membership. Please confirm: ₹400 one-time admission + ₹600 first month (₹1,000 total), then ₹600/month.'},
     {name:'Quarterly',price:1800,period:'/ 3 months',popular:true,feeNote:'No admission fee. Pay ₹1,800 for 3 months.',features:['3 months gym access','No admission fee','Ask us about renewal'],message:'I’m interested in the Quarterly membership at ₹1,800 for 3 months. I understand there is no admission fee.'},
-    {name:'Annual',price:4500,period:'/ year',feeNote:'No admission fee. Pay ₹4,500 for 12 months.',features:['12 months gym access','No admission fee','Ask us about renewal'],message:'I’m interested in the Annual membership at ₹4,500 for 12 months. I understand there is no admission fee.'}
+    {name:'Annual',price:6000,period:'/ year',feeNote:'No admission fee. Durga Puja special: ₹4,500 during Puja.',features:['12 months gym access','No admission fee','₹4,500 Durga Puja special'],message:'I’m interested in the Annual membership. The regular price is ₹6,000, and I’d like to ask about the ₹4,500 Durga Puja special. Please confirm the offer details.'}
   ],
   faq: [
     {q:'Can I try a session before joining?',a:'Yes. Message us on WhatsApp and we’ll help you book an introductory session.'},

@@ -87,7 +87,7 @@ This inventory reflects the current public-facing copy for CrossFit Fitness Stud
 - Plans shown:
   - **Monthly — ₹600/month.** First payment is ₹1,000: ₹600 first month plus a one-time ₹400 admission fee. Then ₹600/month.
   - **Quarterly — ₹1,800/3 months.** No admission fee.
-  - **Annual — ₹4,500/year.** No admission fee.
+  - **Annual — ₹6,000/year.** No admission fee. Durga Puja special price: ₹4,500 during Puja.
 - Each plan has a “Choose this plan ↗” WhatsApp action; the message names the selected plan and price. Quarterly is marked “MOST POPULAR.”
 - FAQ heading: QUESTIONS? / WE’RE HERE.
 - Questions: Can I try a session before joining? · Is there a joining fee? · Can I pause my membership? · What should I bring? · Are sessions suitable for beginners?
