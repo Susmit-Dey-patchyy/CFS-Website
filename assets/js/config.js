@@ -8,7 +8,7 @@ window.GYM_CONFIG = {
   progressPairs: [
     {before:'assets/images/people/progress-2022.jpg',after:'assets/images/people/progress-2025.jpg',beforeLabel:'2022',afterLabel:'2025',beforeAlt:'Member progress photo from 2022',afterAlt:'Member progress photo from 2025'},
     {before:'assets/images/people/progress-2021.jpg',after:'assets/images/people/progress-2023.jpg',beforeLabel:'2021',afterLabel:'2023',beforeAlt:'Member progress photo from 2021',afterAlt:'Member progress photo from 2023'},
-    {before:'assets/images/people/progress-50kg.jpg',after:'assets/images/people/progress-70kg.jpg',beforeLabel:'50 KG',afterLabel:'70 KG',beforeAlt:'Member progress at 50 kilograms',afterAlt:'Member progress at 70 kilograms'}
+    {before:'assets/images/people/progress-50kg-portrait.jpg',after:'assets/images/people/progress-70kg.jpg',beforeLabel:'50 KG',afterLabel:'70 KG',beforeAlt:'Member progress at 50 kilograms',afterAlt:'Member progress at 70 kilograms'}
   ],
   services: [
     {number:'01',name:'Strength training',category:'BUILD',description:'Build a strong foundation with coaching, smart progressions and a plan that fits you.',image:'assets/images/gallery/plate-loaded-machine.jpg'},

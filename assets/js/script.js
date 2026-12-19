@@ -30,10 +30,7 @@ $('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormD
 // Compare control supports pointer, touch and keyboard via the native range input.
 const compare=$('#compare'), range=$('input[type="range"]',compare), compareBefore=$('.compare-before img',compare), compareAfter=$('.compare-after',compare), comparePairs=$$('[data-progress-pair]',compare);
 range.addEventListener('input',()=>compare.style.setProperty('--split',`${range.value}%`));
-function syncCompareAspect(){if(compareBefore.naturalWidth&&compareBefore.naturalHeight)compare.style.setProperty('--comparison-ratio',`${compareBefore.naturalWidth}/${compareBefore.naturalHeight}`);}
-compareBefore.addEventListener('load',syncCompareAspect);
-comparePairs.forEach(button=>button.addEventListener('click',()=>{const pair=config.progressPairs[Number(button.dataset.progressPair)];if(!pair)return;compareBefore.src=pair.before;compareBefore.alt=pair.beforeAlt;compareAfter.src=pair.after;compareAfter.alt=pair.afterAlt;$('[data-compare-label="before"]',compare).textContent=pair.beforeLabel;$('[data-compare-label="after"]',compare).textContent=pair.afterLabel;comparePairs.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});syncCompareAspect();}));
-syncCompareAspect();
+comparePairs.forEach(button=>button.addEventListener('click',()=>{const pair=config.progressPairs[Number(button.dataset.progressPair)];if(!pair)return;compareBefore.src=pair.before;compareBefore.alt=pair.beforeAlt;compareAfter.src=pair.after;compareAfter.alt=pair.afterAlt;$('[data-compare-label="before"]',compare).textContent=pair.beforeLabel;$('[data-compare-label="after"]',compare).textContent=pair.afterLabel;comparePairs.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});}));
 
 // Gallery filter and accessible modal lightbox.
 let activeGallery=config.gallery.map((_,i)=>i), lightIndex=0; const box=$('#lightbox'), boxImg=$('img',box), caption=$('figcaption',box);

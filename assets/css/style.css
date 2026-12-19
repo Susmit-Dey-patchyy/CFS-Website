@@ -155,20 +155,21 @@ body{color:var(--warm-white);background:linear-gradient(180deg,#101217,#0b0d11 2
 .service-photo{height:auto;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#101217}
 .service-photo img{width:100%;height:100%;object-fit:contain!important;transform:none!important}
 .service-card:hover .service-photo img{transform:none!important}
-.compare-box{width:min(100%,360px);justify-self:center;aspect-ratio:var(--comparison-ratio,.62);background:#111318}
+.compare-box{width:min(100%,360px);justify-self:center;aspect-ratio:2/3;background:#111318}
 .compare-box>img,.compare-before img{object-fit:contain!important;object-position:center!important;background:#111318}
 .compare-before{width:100%;border-right:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .compare-before img{width:100%;height:100%}
 .compare-before::after{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--split);width:2px;background:#fff;transform:translateX(-50%);pointer-events:none}
 .gallery-grid{display:block;columns:4;column-gap:14px}
 .gallery-item,.gallery-item.gallery-0,.gallery-item.gallery-1,.gallery-item.gallery-2,.gallery-item.gallery-3,.gallery-item.gallery-4{display:block;width:100%;height:auto;margin:0 0 14px;break-inside:avoid;aspect-ratio:auto;grid-column:auto;grid-row:auto;vertical-align:top}
+.gallery-item[hidden]{display:none!important}
 .gallery-item img{width:100%;height:auto;max-height:none;object-fit:contain!important;transform:none!important;background:#111318}
 .gallery-item:hover img{transform:none!important}
 .gallery-item span{position:relative;inset:auto;display:block;padding:9px 11px;background:#13151a;line-height:1.4}
 .gallery-item span b{float:right}
 @media(max-width:950px){.gallery-grid{columns:3}}
 @media(max-width:700px){.gallery-grid{columns:2}.compare-box{width:min(100%,400px)}}
-@media(max-width:430px){.gallery-grid{columns:1}.story-image img{max-height:none}.compare-box{width:100%;aspect-ratio:var(--comparison-ratio,.62)}}
+@media(max-width:430px){.gallery-grid{columns:1}.story-image img{max-height:none}.compare-box{width:100%;aspect-ratio:2/3}}
 @media(max-width:700px){.hero-photo{background-position:62% center!important}}
 @media(min-width:1600px){:root{--wrap:1440px;--pad:clamp(72px,5vw,140px)}}
 /* Responsive Google Maps embed: wide on larger screens, taller on phones. */
