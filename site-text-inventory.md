@@ -111,7 +111,7 @@ This inventory reflects the current public-facing copy for CrossFit Fitness Stud
 - Footer groups: EXPLORE · HOURS · LET’S TALK
 - Links: Our story · Training · Gallery · Membership · Call the studio · WhatsApp · Contact · Back to top ↑
 - Copyright line: © [current year] CrossFit Fitness Studio. Train with purpose.
-- Developer referral credit: Website by Susmit Dey · phone · email.
+- Developer referral credit: Website designed & built by Susmit Dey, with prominent phone and email links.
 - Floating WhatsApp accessible name: Enquire on WhatsApp. Its visual icon is an inline WhatsApp mark.
 
 ## Content sources and generated labels
