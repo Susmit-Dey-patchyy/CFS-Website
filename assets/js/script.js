@@ -11,6 +11,7 @@ $$('[data-photo]').forEach(el => { const src=config.photos[el.dataset.photo]; if
 $$('[data-logo]').forEach(el => { el.src=config.logo; el.alt=config.fullName; });
 $$('[data-contact="phone"]').forEach(el => { el.href=`tel:${config.phone.replace(/\s/g,'')}`; });
 $$('[data-developer="phone"]').forEach(el => { el.href=`tel:${config.developer.phone.replace(/\s/g,'')}`; });
+$$('[data-developer="whatsapp"]').forEach(el => { el.href=`https://wa.me/${config.developer.phone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${config.developer.name}, I found your website credit on CrossFit Fitness Studio and would like to discuss a website.`)}`; el.target='_blank'; el.rel='noopener noreferrer'; });
 $$('[data-developer="email"]').forEach(el => { el.href=`mailto:${config.developer.email}`; });
 $$('[data-developer-name]').forEach(el => { el.textContent=config.developer.name; });
 $$('[data-directions]').forEach(el => el.href=config.mapLink||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config.mapQuery)}`);
