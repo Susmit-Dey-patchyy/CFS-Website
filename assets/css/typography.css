@@ -1,0 +1,175 @@
+/* Typography foundation and motion layer. Keeps the original CFS color system. */
+:root {
+  --step--1: clamp(12px, .78vw, 14px);
+  --step-0: clamp(16px, 1vw, 18px);
+  --step-1: clamp(18px, 1.35vw, 22px);
+  --step-2: clamp(24px, 2vw, 32px);
+  --step-3: clamp(32px, 3vw, 48px);
+  --step-4: clamp(48px, 7vw, 82px);
+  --step-5: clamp(78px, 12.5vw, 154px);
+  --step-6: clamp(52px, 13vw, 168px);
+  --type-ease: var(--ease-out, cubic-bezier(.22, 1, .36, 1));
+  --blur-max: 18px;
+  --char-stagger: 22ms;
+  --word-stagger: 55ms;
+  --body: 'Manrope', Arial, sans-serif;
+  --display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body { font-size: var(--step-0); }
+body, button, input, select, textarea { font-synthesis: none; }
+h1, h2, h3, .form-title { text-wrap: balance; }
+p, li, summary { text-wrap: pretty; }
+h1, h2 { letter-spacing: .01em; }
+.hero h1 { font-size: var(--step-5); }
+h2 { font-size: var(--step-4); }
+.hero-copy, .section-head > p, .story-copy > p:not(.eyebrow), .compare-copy > p:not(.eyebrow), .contact-copy > p:not(.eyebrow) {
+  font-size: clamp(15px, .95vw, 17px);
+  line-height: 1.72;
+}
+.eyebrow { font-size: 11px; letter-spacing: .2em; }
+.hero-foot, .hero-vertical { font-size: 10px; }
+.button, .nav, .play-link, .arrow-link, .contact-links, .map-directions { font-size: 12px; }
+.service-photo > span, .compare-label { font-size: 10px; }
+.service-info p, .plan li, .faq details p, .plan-note, .contact-form small { font-size: 13px; line-height: 1.65; }
+.service-info .arrow-link, .plan .button { font-size: 11px; }
+.filter, .gallery-item > span, .review-badge span, .quote-person, .contact-form label, .contact-form input, .contact-form select, .contact-form textarea, .footer-main > div > a:not(.brand) { font-size: 13px; }
+.popular-tag, .footer-main > div > b, .footer-bottom, .sample-watermark, .intro::after { font-size: 10px; }
+.quote-person span, .owner span { font-size: 12px; }
+.plan-name { font-size: 26px; }
+.price, #quote-count, #gallery-count, .hours b, .footer-bottom { font-variant-numeric: tabular-nums lining-nums; }
+.price-value { display: inline-block; font: inherit; font-variant-numeric: tabular-nums lining-nums; }
+#quote-count, #gallery-count, .hours b, .footer-bottom { font-variant-numeric: tabular-nums lining-nums; }
+.price > span:not(.price-value) { font-size: 12px; }
+.footer-main > div:first-child p { font-size: 13px; line-height: 1.65; }
+.footer-main > div > b { letter-spacing: .14em; }
+.footer-bottom { font-size: 12px; }
+.form-title { font-size: clamp(24px, 2vw, 28px); }
+
+@supports (text-wrap: balance) { h1, h2, h3, .form-title { text-wrap: balance; } }
+@supports (text-wrap: pretty) { p, li, summary { text-wrap: pretty; } }
+
+/* Hero and section titles reveal through the existing .shown state. */
+.type-piece { display: inline-block; }
+.type-word { display: inline-block; white-space: nowrap; }
+.type-line { display: block; }
+.reveal:not(.shown) .type-piece { opacity: 0; transform: translateY(.32em); }
+.reveal.shown .type-piece { opacity: 1; transform: translateY(0); transition: opacity 520ms var(--type-ease), transform 620ms var(--type-ease); transition-delay: calc(var(--piece-index, 0) * var(--char-stagger)); }
+.hero-title .type-word { transition-delay: calc(var(--piece-index, 0) * 110ms) !important; }
+.hero-title span { text-shadow: none; }
+.hero-title.shown .type-word:last-child { animation: coral-sweep 900ms var(--type-ease) 240ms both; }
+@keyframes coral-sweep { 0% { text-shadow: 0 0 0 transparent; } 55% { text-shadow: 0 4px 28px color-mix(in srgb, var(--accent) 65%, transparent); } 100% { text-shadow: 0 0 0 transparent; } }
+.hero-title.shown { animation: hero-title-settle 700ms var(--type-ease) both; }
+@keyframes hero-title-settle { 0% { transform: translateY(18px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+
+/* Kinetic phrase hooks; HTML text remains the final readable phrase without JS. */
+.hook {
+  --p: 0;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 20px;
+  text-align: center;
+  white-space: nowrap;
+  font: 700 var(--step-6)/.92 var(--display);
+  letter-spacing: .005em;
+  color: var(--warm-white, #f3eee5);
+  isolation: isolate;
+}
+.hook-primary { font-size: var(--step-6); color: var(--accent-hot, #ff765f); }
+.hook-secondary { margin-bottom: 12px; font-size: clamp(22px, 3.2vw, 38px); color: var(--accent-hot, #ff765f); }
+.hook::after { content: ''; position: absolute; left: 20%; right: 20%; bottom: -.12em; height: 2px; background: var(--accent-hot, #ff765f); transform: scaleX(0); transform-origin: center; transition: transform 120ms linear; }
+.hook-primary::after { transform: scaleX(clamp(0, calc((var(--p) - .74) / .08), 1)); }
+.hook-letter { display: inline-block; white-space: pre; }
+.hook .keep { color: var(--warm-white, #f3eee5); transform: scale(calc(1 + (1 - clamp(0, calc((var(--p) - .74) / .08), 1)) * .02)); transition: color 160ms linear, transform 240ms var(--type-ease); }
+.hook-primary.hook-finished .keep { color: var(--accent-hot, #ff765f); transform: scale(1); }
+.hook .x, .hook .i {
+  --e: clamp(0, calc((var(--p) - var(--s)) / var(--d)), 1);
+  --k: calc(var(--e) * var(--e) * (3 - 2 * var(--e)));
+  overflow: visible;
+}
+.hook .x { width: calc(var(--w, 1ch) * (1 - var(--k))); opacity: calc(1 - var(--k)); filter: blur(calc(var(--k) * var(--blur-max))); transform: translateY(calc(var(--k) * -.06em)) scale(calc(1 - var(--k) * .12)); color: #b7b9bf; }
+.hook .i { width: calc(var(--w, 1ch) * var(--k)); opacity: var(--k); filter: blur(calc((1 - var(--k)) * var(--blur-max))); transform: translateY(calc((1 - var(--k)) * .06em)); }
+.hook .swap { --e: clamp(0, calc((var(--p) - var(--s)) / var(--d)), 1); --k: calc(var(--e) * var(--e) * (3 - 2 * var(--e))); position: relative; width: var(--w, 1ch); }
+.swap-from, .swap-to { position: absolute; inset: 0 auto auto 0; transition: opacity 100ms linear, filter 100ms linear, transform 100ms linear; }
+.swap-from { opacity: calc(1 - var(--k)); filter: blur(calc(var(--k) * var(--blur-max))); }
+.swap-to { opacity: var(--k); filter: blur(calc((1 - var(--k)) * var(--blur-max))); transform: translateY(calc((1 - var(--k)) * .06em)); }
+.scrub-active .hook-letter { will-change: filter, opacity, transform; }
+.hook-secondary .x, .hook-secondary .i, .hook-secondary .swap-from, .hook-secondary .swap-to { filter: none; }
+.compare-copy .hook-primary { margin: 0 auto 26px; }
+.compare-copy .eyebrow { justify-content: flex-start; }
+.story-copy .hook-secondary { text-align: left; }
+.section-head .hook-secondary { text-align: left; }
+.type-low-power { --blur-max: 0px !important; }
+
+/* Readable start/end states for reduced motion, coarse pointers and old browsers. */
+.ticker div { animation-name: ticker-seamless; }
+.ticker div { font-size: 12px; }
+.preview-banner, .preview-banner a { font-size: 12px; }
+.sample-watermark, .intro::after { font-size: 10px; }
+.ticker-phrase { display: inline-block; color: #fff; }
+.ticker-phrase.outline { color: transparent; -webkit-text-stroke: 1px #fff; paint-order: stroke fill; }
+@keyframes ticker-seamless { to { transform: translateX(-50%); } }
+.digit-slot { display: inline-block; height: 1em; overflow: hidden; vertical-align: -.08em; line-height: 1; font-variant-numeric: tabular-nums; }
+.digit-rail { display: flex; flex-direction: column; transform: translateY(0); transition: transform 680ms var(--type-ease); }
+.digit-rail > span { display: block; height: 1em; line-height: 1em; }
+.digit-slot.digit-ready .digit-rail { transform: translateY(calc(var(--digit, 0) * -1em)); }
+.count-ready { font-variant-numeric: tabular-nums lining-nums; }
+.faq-answer .type-word { opacity: 0; transform: translateY(.25em); transition: opacity 300ms var(--type-ease), transform 380ms var(--type-ease); transition-delay: calc(var(--piece-index, 0) * 24ms); }
+.faq details[open] .faq-answer .type-word { opacity: 1; transform: none; }
+.quote-card #quote-text, .quote-person strong, .quote-person span { transition: opacity 180ms ease, transform 220ms var(--type-ease); }
+.quote-card.is-changing #quote-text, .quote-card.is-changing .quote-person { opacity: .35; transform: translateY(4px); }
+.reading-light { transition: color 500ms var(--type-ease), text-shadow 500ms var(--type-ease); }
+.reading-light.in-reading { color: var(--warm-white, #f3eee5); text-shadow: 0 0 22px #f3eee51a; }
+
+/* Use the supplied Crossfit Fitness Studio mark in both brand positions. */
+.brand-logo { display: block; width: min(190px, 38vw); height: 72px; object-fit: contain; object-position: left center; }
+.footer .brand-logo { width: 220px; height: 100px; }
+
+/* Refine the floating WhatsApp control while keeping its existing link behavior. */
+.floating-wa {
+  width: 58px;
+  height: 58px;
+  border: 1px solid #ffffff70;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 24px #0008;
+}
+.floating-wa svg { display: block; width: 40px; height: 40px; overflow: visible; }
+.floating-wa .whatsapp-mark-ring { fill: none; stroke: #fff; stroke-width: 1.55; stroke-linejoin: round; }
+.floating-wa .whatsapp-mark-phone { fill: #fff; }
+.floating-wa:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 26px #000a; }
+.floating-wa:active { transform: translateY(0) scale(.97); }
+.floating-wa:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+@media (pointer: coarse), (max-width: 700px) { :root { --blur-max: 10px; } }
+@media (max-width: 700px) {
+  .hook-primary { font-size: clamp(52px, 13vw, 82px); }
+  .compare-copy .hook-primary { margin-bottom: 24px; }
+  .service-info p, .plan li, .faq details p, .plan-note, .contact-form small { font-size: 13px; }
+  .hero-foot, .hero-vertical { font-size: 10px; }
+  .footer-main { gap: 20px; }
+  .brand-logo { width: min(158px, 38vw); height: 60px; }
+  .footer .brand-logo { width: min(200px, 80vw); height: 90px; }
+  .floating-wa { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-piece, .reveal:not(.shown) .type-piece, .reveal.shown .type-piece,
+  .hero-title, .hook-letter, .digit-rail, .faq-answer .type-word,
+  .quote-card #quote-text, .quote-person strong, .quote-person span {
+    opacity: 1 !important; transform: none !important; filter: none !important;
+    transition: none !important; animation: none !important; will-change: auto !important;
+  }
+  .hook .x, .hook .i, .hook .swap { display: none !important; }
+  .hook::after { transform: scaleX(1); }
+  .hook, .hook .keep { color: var(--accent-hot, #ff765f); }
+  .digit-slot { height: auto; overflow: visible; }
+  .digit-rail { display: contents; }
+}
+
+/* Keep the photos crisp; all new motion is confined to type and controls. */
+.story-image img, .service-photo img, .gallery-item img { filter: none !important; }
