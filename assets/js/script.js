@@ -9,9 +9,10 @@ const waUrl = message => `https://wa.me/${config.whatsapp.replace(/\D/g,'')}?tex
 $$('[data-gym]').forEach(el => { const key=el.dataset.gym; if(config[key]!==undefined) el.textContent=config[key]; });
 $$('[data-photo]').forEach(el => { const src=config.photos[el.dataset.photo]; if(src) el.src=src; });
 $$('[data-logo]').forEach(el => { el.src=config.logo; el.alt=config.fullName; });
-$$('[data-contact="phone"]').forEach(el => { el.href=`tel:${config.phone.replace(/\s/g,'')}`; el.textContent=`Call web developer: ${config.phone}`; });
-$$('[data-contact="email"]').forEach(el => { el.href=`mailto:${config.email}`; el.textContent=`Email web developer: ${config.email}`; });
-$$('[data-dev-link]').forEach(el=>{el.href=`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hi, I am reviewing the CFS gym website sample. I would like to discuss buying or customizing this website.')}`;el.target='_blank';el.rel='noopener noreferrer';});
+$$('[data-contact="phone"]').forEach(el => { el.href=`tel:${config.phone.replace(/\s/g,'')}`; });
+$$('[data-developer="phone"]').forEach(el => { el.href=`tel:${config.developer.phone.replace(/\s/g,'')}`; });
+$$('[data-developer="email"]').forEach(el => { el.href=`mailto:${config.developer.email}`; });
+$$('[data-developer-name]').forEach(el => { el.textContent=config.developer.name; });
 $$('[data-directions]').forEach(el => el.href=config.mapLink||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config.mapQuery)}`);
 const map=$('[data-map]'); map.src=`https://www.google.com/maps?q=${encodeURIComponent(config.mapQuery)}&output=embed`;
 $('#year').textContent=new Date().getFullYear();
@@ -23,9 +24,9 @@ $('#plans').innerHTML=config.plans.map(p=>`<article class="plan reveal ${p.popul
 $('#faq').innerHTML=config.faq.map((f,i)=>`<details id="faq-${i+1}" ${i===0?'open':''}><summary aria-controls="faq-answer-${i+1}" aria-expanded="${i===0}">${f.q}<span aria-hidden="true">+</span></summary><div class="faq-answer" id="faq-answer-${i+1}"><p data-type="words">${f.a}</p></div></details>`).join('');
 $('#hours').innerHTML=`<p class="hours-title">OPENING HOURS</p>${config.hours.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}`;
 $('#socials').innerHTML=config.socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a>`).join('');
-function applyWhatsApp(){ $$('.wa-link,.floating-wa').forEach(a=>{a.href=waUrl(`CFS website sample enquiry: ${a.dataset.message||'I would like to discuss buying or customizing this website.'}`);a.target='_blank';a.rel='noopener noreferrer';}); }
+function applyWhatsApp(){ $$('.wa-link,.floating-wa').forEach(a=>{a.href=waUrl(`Hi, I’m enquiring with ${config.fullName}. ${a.dataset.message||'I would like to learn more about joining.'}`);a.target='_blank';a.rel='noopener noreferrer';}); }
 applyWhatsApp();
-$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`CFS WEBSITE SAMPLE — Web developer enquiry. Name: ${d.get('name')}. I would like to discuss: ${d.get('goal')}. Preferred contact time: ${d.get('time')}.${d.get('note')?` Note: ${d.get('note')}`:''}`;window.open(waUrl(msg),'_blank','noopener,noreferrer');});
+$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`Hi, I’m enquiring with ${config.fullName}. My name is ${d.get('name')}. My fitness goal is ${d.get('goal')}. Preferred training time: ${d.get('time')}.${d.get('note')?` Additional details: ${d.get('note')}`:''}`;window.open(waUrl(msg),'_blank','noopener,noreferrer');});
 
 // Compare control supports pointer, touch and keyboard via the native range input.
 const compare=$('#compare'), range=$('input[type="range"]',compare), compareBefore=$('.compare-before img',compare), compareAfter=$('.compare-after',compare), comparePairs=$$('[data-progress-pair]',compare);
@@ -72,9 +73,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('
 // Hide the compact header on downward scroll; reveal it on upward scroll.
 let lastY=scrollY,scrollRaf=0;window.addEventListener('scroll',()=>{if(scrollRaf)return;scrollRaf=requestAnimationFrame(()=>{const y=scrollY,delta=y-lastY;$('.header').classList.toggle('is-compact',y>90);if(y>180&&delta>5&&!document.body.classList.contains('menu-open'))$('.header').classList.add('is-away');else if(delta< -3||y<120) $('.header').classList.remove('is-away');lastY=y;scrollRaf=0;});},{passive:true});
 
-// First-view slider demonstration; skipped once touched, focused, or with reduced motion.
-let sliderTouched=false;['pointerdown','touchstart','focusin','input'].forEach(type=>range.addEventListener(type,()=>{sliderTouched=true;compare.classList.remove('demo-sweep');},{once:true,passive:true}));if(motionOK&&'IntersectionObserver'in window){const sliderObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!sliderTouched){compare.classList.add('demo-sweep');setTimeout(()=>compare.classList.remove('demo-sweep'),1900);sliderObserver.disconnect();}},{threshold:.55});sliderObserver.observe(compare);}
-
 // FAQ state is reflected for assistive technology.
 $$('.faq details').forEach(item=>{item.querySelector('summary').setAttribute('aria-expanded',item.open);item.addEventListener('toggle',()=>item.querySelector('summary').setAttribute('aria-expanded',item.open));});
 
@@ -87,5 +85,5 @@ $$('img').forEach(img=>{img.classList.add('image-loading');const ready=()=>img.c
 // Pointer parallax is tiny and limited to the hero/story image on capable desktops.
 if(finePointer&&motionOK){let parallaxFrame=0;const hero=$('.hero'),heroPhoto=$('.hero-photo');hero.addEventListener('pointermove',e=>{if(parallaxFrame)return;parallaxFrame=requestAnimationFrame(()=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;heroPhoto.style.setProperty('--px',`${x*-7}px`);heroPhoto.style.setProperty('--py',`${y*-5}px`);parallaxFrame=0;});},{passive:true});$('.story-image').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--story-x',`${(e.clientX-r.left-r.width/2)*.012}px`);});$('.story-image').addEventListener('pointerleave',e=>e.currentTarget.style.removeProperty('--story-x'));}
 
-// Hide the floating preview contact over the footer and modal/menu surfaces.
+// Keep the floating gym contact clear of the footer and modal/menu surfaces.
 if('IntersectionObserver'in window){const footerObserver=new IntersectionObserver(entries=>document.body.classList.toggle('footer-visible',entries.some(entry=>entry.isIntersecting)),{threshold:.08});footerObserver.observe($('.footer'));}

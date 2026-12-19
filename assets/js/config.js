@@ -1,7 +1,8 @@
-// Gym details live here. During this sample preview, contact actions reach the web developer.
+// Gym and developer contact details used across the site.
 window.GYM_CONFIG = {
-  accent: '#f15a40', logo: 'assets/images/cfs-logo.png', currency: '₹', fullName: 'Crossfit Fitness Studio', shortName: 'CFS', tagline: 'A friendly neighbourhood training space in Boral, Kolkata. Build strength, move better, and find a routine that feels right for you.',
-  whatsapp: '919007801474', phone: '+91 90078 01474', email: 'susmitdey047@gmail.com', admissionFee: 400, address: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', location: 'Boral · Kolkata', mapQuery: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', mapLink: 'https://maps.app.goo.gl/LdoFs2WdURqgmEk9A',
+  accent: '#f15a40', logo: 'assets/images/cfs-logo.png', currency: '₹', fullName: 'CrossFit Fitness Studio', shortName: 'CFS', tagline: 'A friendly neighbourhood training space in Boral, Kolkata. Build strength, move better, and find a routine that feels right for you.',
+  whatsapp: '919477596694', phone: '+91 94775 96694', admissionFee: 400, address: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', location: 'Boral · Kolkata', mapQuery: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', mapLink: 'https://maps.app.goo.gl/LdoFs2WdURqgmEk9A',
+  developer: { name: 'Susmit Dey', phone: '+91 90078 01474', email: 'susmitdey047@gmail.com' },
   ownerName: 'Radeep Dutta', ownerTitle: 'Founder & Head Coach', ownerStory: 'I started this studio to make good coaching feel personal and welcoming. Whether this is your first week or your hundredth, we meet you where you are and help you move forward at your own pace.',
   hours: [['Morning','6:30 am – 12:30 pm'],['Evening','5:00 pm – 10:00 pm']], hoursShort: 'Morning · 6:30am–12:30pm\nEvening · 5pm–10pm',
   photos: { hero:'assets/images/gallery/studio-floor.jpg', owner:'assets/images/people/owner-portrait.jpg', before:'assets/images/people/progress-2022.jpg', after:'assets/images/people/progress-2025.jpg' },
@@ -51,5 +52,5 @@ window.GYM_CONFIG = {
     {q:'Can I pause my membership?',a:'Pause options depend on your membership plan. Ask our team before you join.'},
     {q:'What should I bring?',a:'Wear comfortable training clothes, bring water, and arrive a few minutes early.'},
     {q:'Are sessions suitable for beginners?',a:'Yes. Coaches can scale movements and loads to suit your experience and ability.'}
-  ], socials: [{name:'Instagram',url:'https://instagram.com/'},{name:'Facebook',url:'https://facebook.com/'}]
+  ], socials: [{name:'Instagram',url:'https://www.instagram.com/rajdiv_fitness/'}]
 };

@@ -1,4 +1,4 @@
-/* Lightweight text effects for the CFS sample. No dependencies. */
+/* Lightweight text effects for CFS. No dependencies. */
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer = matchMedia('(pointer: coarse)').matches;
