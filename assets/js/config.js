@@ -1,8 +1,7 @@
-// Gym and developer contact details used across the site.
+// Gym contact details used across the site.
 window.GYM_CONFIG = {
   accent: '#f15a40', logo: 'assets/images/cfs-logo.webp', currency: '₹', fullName: 'CrossFit Fitness Studio', shortName: 'CFS', tagline: 'A friendly neighbourhood training space in Boral, Kolkata. Build strength, move better, and find a routine that feels right for you.',
   whatsapp: '916289646116', phone: '+91 62896 46116', admissionFee: 400, address: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', location: 'Boral · Kolkata', mapQuery: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', mapLink: 'https://maps.app.goo.gl/LdoFs2WdURqgmEk9A',
-  developer: { name: 'Susmit Dey', phone: '+91 90078 01474', email: 'susmitdey047@gmail.com' },
   ownerName: 'Radeep Dutta', ownerTitle: 'Founder & Head Coach', ownerStory: 'I started this studio to make good coaching feel personal and welcoming. Whether this is your first week or your hundredth, we meet you where you are and help you move forward at your own pace.',
   postalAddress: {streetAddress:'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral',addressLocality:'Kolkata',addressRegion:'West Bengal',postalCode:'700084',addressCountry:'IN'},
   siteUrl: 'https://cfs-website-nine.vercel.app/',

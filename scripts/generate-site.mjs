@@ -86,6 +86,7 @@ let html = readFileSync('scripts/home.tpl','utf8').replace(/{{([\w-]+)}}/g, (_,k
   if (!(key in values)) throw new Error('Unknown template field ' + key);
   return values[key];
 });
+html = html.replace(/\\n<div class="developer-credit">.*?\\n<\/div>\\n(?=<a href="#home")/s, '\\n');
 html = html.replace(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g,(tag,src)=>{
   if (!dimensions[src]) throw new Error('Missing image dimensions for ' + src);
   const [w,h] = dimensions[src];

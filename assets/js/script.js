@@ -6,10 +6,6 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const waUrl = message => `https://wa.me/${config.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(message)}`;
 
-$$('[data-developer="phone"]').forEach(el => { el.href=`tel:${config.developer.phone.replace(/\s/g,'')}`; });
-$$('[data-developer="whatsapp"]').forEach(el => { el.href=`https://wa.me/${config.developer.phone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${config.developer.name}, I found your website credit on CrossFit Fitness Studio and would like to discuss a website.`)}`; el.target='_blank'; el.rel='noopener noreferrer'; });
-$$('[data-developer="email"]').forEach(el => { el.href=`mailto:${config.developer.email}`; });
-$$('[data-developer-name]').forEach(el => { el.textContent=config.developer.name; });
 const gallery = $('#gallery-grid');
 
 $('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`Hi, I’m enquiring with ${config.fullName}. My name is ${d.get('name')}. My fitness goal is ${d.get('goal')}. Preferred training time: ${d.get('time')}.${d.get('note')?` Additional details: ${d.get('note')}`:''}`;trackContact('whatsapp_form');window.open(waUrl(msg),'_blank','noopener,noreferrer');});
@@ -106,7 +102,7 @@ function trackContact(method) {
 }
 document.addEventListener('click', event => {
   const link = event.target.closest('a');
-  if (!link || link.closest('.developer-credit')) return;
+  if (!link) return;
   if (link.hostname === 'wa.me') trackContact('whatsapp');
   if (link.protocol === 'tel:') trackContact('call');
 });
