@@ -1,33 +1,18 @@
 const config = window.GYM_CONFIG;
 
 document.documentElement.style.setProperty('--accent', config.accent);
-document.querySelector('.hero-photo').style.backgroundImage=`url('${config.photos.hero}')`;
+
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const waUrl = message => `https://wa.me/${config.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(message)}`;
 
-$$('[data-gym]').forEach(el => { const key=el.dataset.gym; if(config[key]!==undefined) el.textContent=config[key]; });
-$$('[data-photo]').forEach(el => { const src=config.photos[el.dataset.photo]; if(src) el.src=src; });
-$$('[data-logo]').forEach(el => { el.src=config.logo; el.alt=config.fullName; });
-$$('[data-contact="phone"]').forEach(el => { el.href=`tel:${config.phone.replace(/\s/g,'')}`; });
 $$('[data-developer="phone"]').forEach(el => { el.href=`tel:${config.developer.phone.replace(/\s/g,'')}`; });
 $$('[data-developer="whatsapp"]').forEach(el => { el.href=`https://wa.me/${config.developer.phone.replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${config.developer.name}, I found your website credit on CrossFit Fitness Studio and would like to discuss a website.`)}`; el.target='_blank'; el.rel='noopener noreferrer'; });
 $$('[data-developer="email"]').forEach(el => { el.href=`mailto:${config.developer.email}`; });
 $$('[data-developer-name]').forEach(el => { el.textContent=config.developer.name; });
-$$('[data-directions]').forEach(el => el.href=config.mapLink||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config.mapQuery)}`);
-const map=$('[data-map]'); map.src=`https://www.google.com/maps?q=${encodeURIComponent(config.mapQuery)}&output=embed`;
-$('#year').textContent=new Date().getFullYear();
+const gallery = $('#gallery-grid');
 
-$('#service-grid').innerHTML=config.services.map((s,i)=>`<article class="service-card reveal"><div class="service-photo"><img src="${s.image}" alt="${s.name}" loading="lazy" decoding="async"><span>${s.number} / ${s.category}</span></div><div class="service-info"><h3>${s.name}</h3><p>${s.description}</p><a class="arrow-link wa-link" data-message="Hi! I'd like to ask about ${s.name}." href="#contact">Explore coaching <b>↗</b></a></div></article>`).join('');
-const gallery=$('#gallery-grid'); gallery.innerHTML=config.gallery.map((g,i)=>`<button class="gallery-item gallery-${i%5} reveal" data-index="${i}" data-category="${g.category}" aria-label="View ${g.caption}"><img src="${g.src}" alt="${g.caption}" loading="lazy" decoding="async"><span>${g.category} <b>↗</b></span></button>`).join('');
-$('#gallery-count').textContent=`${config.gallery.length} PHOTOS`;
-$('#plans').innerHTML=config.plans.map(p=>`<article class="plan reveal ${p.popular?'popular':''}">${p.popular?'<span class="popular-tag">MOST POPULAR</span>':''}<p class="plan-name">${p.name}</p><p class="price"><small>${config.currency}</small><strong class="price-value" data-count-to="${p.price}" data-format="inr" aria-label="${config.currency}${p.price.toLocaleString('en-IN')}">${p.price.toLocaleString('en-IN')}</strong><span>${p.period}</span></p><p class="plan-note">${p.feeNote}</p><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul><a class="button wa-link" data-message="Hi! ${p.message}" href="#contact">Choose this plan ↗</a></article>`).join('');
-$('#faq').innerHTML=config.faq.map((f,i)=>`<details id="faq-${i+1}" ${i===0?'open':''}><summary aria-controls="faq-answer-${i+1}" aria-expanded="${i===0}">${f.q}<span aria-hidden="true">+</span></summary><div class="faq-answer" id="faq-answer-${i+1}"><p data-type="words">${f.a}</p></div></details>`).join('');
-$('#hours').innerHTML=`<p class="hours-title">OPENING HOURS</p>${config.hours.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}`;
-$('#socials').innerHTML=config.socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a>`).join('');
-function applyWhatsApp(){ $$('.wa-link,.floating-wa').forEach(a=>{a.href=waUrl(`Hi, I’m enquiring with ${config.fullName}. ${a.dataset.message||'I would like to learn more about joining.'}`);a.target='_blank';a.rel='noopener noreferrer';}); }
-applyWhatsApp();
-$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`Hi, I’m enquiring with ${config.fullName}. My name is ${d.get('name')}. My fitness goal is ${d.get('goal')}. Preferred training time: ${d.get('time')}.${d.get('note')?` Additional details: ${d.get('note')}`:''}`;window.open(waUrl(msg),'_blank','noopener,noreferrer');});
+$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`Hi, I’m enquiring with ${config.fullName}. My name is ${d.get('name')}. My fitness goal is ${d.get('goal')}. Preferred training time: ${d.get('time')}.${d.get('note')?` Additional details: ${d.get('note')}`:''}`;trackContact('whatsapp_form');window.open(waUrl(msg),'_blank','noopener,noreferrer');});
 
 // Compare control supports pointer, touch and keyboard via the native range input.
 const compare=$('#compare'), range=$('input[type="range"]',compare), compareBefore=$('.compare-before img',compare), compareAfter=$('.compare-after',compare), comparePairs=$$('[data-progress-pair]',compare);
@@ -37,7 +22,7 @@ comparePairs.forEach(button=>button.addEventListener('click',()=>{const pair=con
 // Gallery filter and accessible modal lightbox.
 let activeGallery=config.gallery.map((_,i)=>i), lightIndex=0; const box=$('#lightbox'), boxImg=$('img',box), caption=$('figcaption',box);
 function showLight(i){lightIndex=(i+activeGallery.length)%activeGallery.length;const item=config.gallery[activeGallery[lightIndex]];boxImg.src=item.src;boxImg.alt=item.caption;caption.textContent=`${item.caption} · ${item.category}`;const next=config.gallery[activeGallery[(lightIndex+1)%activeGallery.length]],prev=config.gallery[activeGallery[(lightIndex-1+activeGallery.length)%activeGallery.length]];[next,prev].forEach(g=>{const im=new Image();im.src=g.src;});}
-$$('.filter').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter').forEach(b=>b.classList.toggle('active',b===btn));activeGallery=config.gallery.map((g,i)=>g.category===btn.dataset.filter||btn.dataset.filter==='All'?i:-1).filter(i=>i>=0);$$('.gallery-item').forEach(el=>{const show=activeGallery.includes(Number(el.dataset.index));el.classList.toggle('filter-hidden',!show);if(show)el.hidden=false;else setTimeout(()=>{el.hidden=true;},220);});$('#gallery-count').textContent=`${activeGallery.length} PHOTOS`;$('#gallery-count').removeAttribute('data-rolled');window.dispatchEvent(new CustomEvent('cfs:text-rendered',{detail:{root:$('#gallery-count')}})); }));
+$$('.filter').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter').forEach(b=>b.classList.toggle('active',b===btn));activeGallery=config.gallery.map((g,i)=>g.category===btn.dataset.filter||btn.dataset.filter==='All'?i:-1).filter(i=>i>=0);$$('.gallery-item').forEach(el=>{const show=activeGallery.includes(Number(el.dataset.index));el.classList.toggle('filter-hidden',!show);el.hidden=!show;});$('#gallery-count').textContent=`${activeGallery.length} PHOTOS`;$('#gallery-count').removeAttribute('data-rolled');window.dispatchEvent(new CustomEvent('cfs:text-rendered',{detail:{root:$('#gallery-count')}})); }));
 gallery.addEventListener('click',e=>{const item=e.target.closest('.gallery-item');if(!item)return;activeGallery=config.gallery.map((g,i)=>g.category===$('.filter.active').dataset.filter||$('.filter.active').dataset.filter==='All'?i:-1).filter(i=>i>=0);showLight(activeGallery.indexOf(Number(item.dataset.index)));box.showModal();$('.lightbox-close',box).focus();});
 $('.lightbox-close',box).addEventListener('click',()=>box.close());$('.lightbox-next',box).addEventListener('click',()=>showLight(lightIndex+1));$('.lightbox-prev',box).addEventListener('click',()=>showLight(lightIndex-1));box.addEventListener('click',e=>{if(e.target===box)box.close();});box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')showLight(lightIndex+1);if(e.key==='ArrowLeft')showLight(lightIndex-1);});
 let touchX=0;box.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>50)showLight(lightIndex+(dx<0?1:-1));},{passive:true});
@@ -46,8 +31,36 @@ let touchX=0;box.addEventListener('touchstart',e=>touchX=e.changedTouches[0].scr
 let quoteIndex=0;function renderQuote(){const card=$('.quote-card');card.classList.add('is-changing');const q=config.testimonials[quoteIndex];$('#quote-text').textContent=q.quote;$('#quote-name').textContent=q.name;$('#quote-meta').textContent=q.meta;$('#quote-count').textContent=`0${quoteIndex+1} / 0${config.testimonials.length}`;$('#quote-count').removeAttribute('data-rolled');window.dispatchEvent(new CustomEvent('cfs:text-rendered',{detail:{root:card}}));setTimeout(()=>card.classList.remove('is-changing'),180);}renderQuote();$('#quote-next').onclick=()=>{quoteIndex=(quoteIndex+1)%config.testimonials.length;renderQuote();};$('#quote-prev').onclick=()=>{quoteIndex=(quoteIndex-1+config.testimonials.length)%config.testimonials.length;renderQuote();};
 
 // Mobile navigation, scroll progress, active section and reveal effects.
-const menu=$('.menu'),nav=$('.nav');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open);});$$('.nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-const sections=$$('main section[id]'),navLinks=$$('.nav a[href^="#"]');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('.reveal',e.target).forEach((el,i)=>setTimeout(()=>{el.style.setProperty('--item-delay',`${i*75}ms`);el.classList.add('shown');},i*65));navLinks.forEach(a=>a.classList.toggle('current',a.hash===`#${e.target.id}`));moveNavIndicator(navLinks.find(a=>a.classList.contains('current')));}}),{threshold:.12});sections.forEach(s=>io.observe(s));}else $$('.reveal').forEach(el=>el.classList.add('shown'));
+const menu = $('.menu'), nav = $('.nav');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+matchMedia('(min-width:851px)').addEventListener('change', () => setMenu(false));
+const navLinks = $$('.nav a[href^="#"]');
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('shown');
+      reveal.unobserve(entry.target);
+    }
+  });
+  $$('.reveal').forEach(element => reveal.observe(element));
+  const activeSection = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.toggle('current', link.hash === '#' + entry.target.id));
+      moveNavIndicator(navLinks.find(link => link.classList.contains('current')));
+    }
+  }, {rootMargin:'0px 0px -65% 0px'});
+  $$('main section[id]').forEach(section => activeSection.observe(section));
+} else {
+  $$('.reveal').forEach(element => element.classList.add('shown'));
+}
+
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;$('.progress').style.transform=`scaleX(${max?scrollY/max:0})`;},{passive:true});
 // One short intro per tab session; no animation for reduced-motion users.
 try{if(sessionStorage.getItem('cfs-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('intro-done');else{sessionStorage.setItem('cfs-intro','1');setTimeout(()=>document.body.classList.add('intro-done'),850);}}catch{document.body.classList.add('intro-done');}
@@ -68,7 +81,7 @@ function moveNavIndicator(link){if(!link)return;const r=link.getBoundingClientRe
 navLinks.forEach(link=>{link.addEventListener('mouseenter',()=>moveNavIndicator(link));link.addEventListener('focus',()=>moveNavIndicator(link));});const activeLink=$('.nav .current')||navLinks[0];moveNavIndicator(activeLink);window.addEventListener('resize',()=>moveNavIndicator($('.nav .current')||navLinks[0]),{passive:true});
 
 // Mobile menu locks background scroll and returns focus to its trigger.
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';document.body.classList.toggle('menu-open',open);if(!open)navLinks[0]?.focus({preventScroll:true});});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menu.click();menu.focus();}});
 
 // Hide the compact header on downward scroll; reveal it on upward scroll.
@@ -88,3 +101,12 @@ if(finePointer&&motionOK){let parallaxFrame=0;const hero=$('.hero'),heroPhoto=$(
 
 // Keep the floating gym contact clear of the footer and modal/menu surfaces.
 if('IntersectionObserver'in window){const footerObserver=new IntersectionObserver(entries=>document.body.classList.toggle('footer-visible',entries.some(entry=>entry.isIntersecting)),{threshold:.08});footerObserver.observe($('.footer'));}
+function trackContact(method) {
+  if (typeof window.gtag === 'function') window.gtag('event','contact',{method});
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || link.closest('.developer-credit')) return;
+  if (link.hostname === 'wa.me') trackContact('whatsapp');
+  if (link.protocol === 'tel:') trackContact('call');
+});

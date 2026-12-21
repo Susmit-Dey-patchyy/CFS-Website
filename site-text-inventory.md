@@ -19,10 +19,10 @@ This inventory reflects the current public-facing copy for CrossFit Fitness Stud
 ### Hero
 
 - Eyebrow location: Boral · Kolkata
-- Headline: BUILT / BY EFFORT.
+- Headline: CrossFit Fitness Studio
 - Supporting copy: A friendly neighbourhood training space in Boral, Kolkata. Build strength, move better, and find a routine that feels right for you.
-- Main action: Book a trial session ↗
-- Secondary action: Discover CFS ↓
+- Main action: Book a trial on WhatsApp ↗
+- Secondary action: Call the studio
 - Footer labels: 01 / TRAIN WITH PURPOSE · SCROLL TO EXPLORE ↓
 - Vertical words: STRENGTH · COMMUNITY · PROGRESS
 - Ticker phrases: SHOW UP · PUT IN THE WORK · GET STRONGER · NO SHORTCUTS · ONE MORE REP · TRAIN WITH PURPOSE · EARN IT
@@ -120,3 +120,5 @@ This inventory reflects the current public-facing copy for CrossFit Fitness Stud
 - Fixed page copy, accessibility labels, and contact form labels: `index.html`.
 - Form messages, contact links, and generated section content: `assets/js/script.js`.
 - The number of gallery items, plan cards, review entries, and comparison pairs is rendered from configuration arrays. When changing these arrays, update any nearby fixed labels or copy that states a count.
+
+Mobile studio contacts: WhatsApp the studio and Call the studio. Hours: Monday to Saturday, with morning and evening sessions. Sunday closed.

@@ -6,7 +6,7 @@ See [`style-guide.md`](style-guide.md) for the current visual system and [`site-
 
 ## Contact details
 
-Gym enquiries go to WhatsApp and phone **+91 94775 96694**. Instagram links to [@rajdiv_fitness](https://www.instagram.com/rajdiv_fitness/). The developer referral in the footer links to Susmit Dey at **+91 90078 01474** and **susmitdey047@gmail.com**.
+Gym enquiries go to WhatsApp and phone **+91 62896 46116**. Instagram links to [@rajdiv_fitness](https://www.instagram.com/rajdiv_fitness/). The developer referral in the footer links to Susmit Dey at **+91 90078 01474** and **susmitdey047@gmail.com**.
 
 The gym contact number is stored in `assets/js/config.js`; WhatsApp links and the contact form use it automatically. Developer referral details are separate in the same configuration file.
 
@@ -30,7 +30,7 @@ Most gym-specific information is in [`assets/js/config.js`](assets/js/config.js)
 - **Gym contact and place:** `whatsapp` (country code plus number, digits only), `phone`, `address`, `location`, `mapQuery`, and `mapLink`. WhatsApp and phone CTAs use the gym number. `mapQuery` feeds the responsive Google Maps iframe; `mapLink` feeds the directions button.
 - **Developer referral:** `developer.name`, `developer.phone`, and `developer.email` power the footer credit.
 - **Owner:** `ownerName`, `ownerTitle`, `ownerStory`, and `photos.owner`.
-- **Hours:** `hours` and `hoursShort`.
+- **Hours:** `openingDays` and `sessions`.
 - **Training cards:** the `services` array. Each card has a number, title, category, description, and image path.
 - **Membership:** the `plans` array. Each plan has a name, numeric price, period, fee note, feature list, and WhatsApp message. `popular: true` highlights a plan. The monthly first payment includes the one-time admission fee; quarterly and annual plans do not.
 - **Transformation slider:** `progressPairs` supplies the before/after image paths, labels, and alt text. The slider uses a consistent 2:3 portrait frame.
@@ -72,3 +72,9 @@ Use compressed WebP or AVIF where practical. The logo appears in the header and 
 - [x] Confirm the owner has approved publication of member photos, transformation photos, and reviews.
 - [ ] Test every WhatsApp CTA and the enquiry form on desktop and mobile.
 - [ ] Review the site on phone, tablet, desktop, and a wide screen; check keyboard navigation and reduced-motion behavior.
+
+## Maintaining the deployed site
+
+Edit gym details in `assets/js/config.js` and page markup in `scripts/home.tpl`. When replacing photos, update their intrinsic pixel sizes in `scripts/image-sizes.json`. Run `node scripts/generate-site.mjs`, then `node scripts/generate-site.mjs --check`. Commit index.html, robots.txt and sitemap.xml with the inputs. Vercel serves the repository root directly.
+
+The optional `verification` and `ga4` fields enable Search Console verification and Google Analytics. Leave them empty to disable them. Analytics records only the gym contact method. Website developer referrals use separate links.

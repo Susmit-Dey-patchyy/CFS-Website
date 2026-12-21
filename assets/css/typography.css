@@ -172,3 +172,5 @@ h2 { font-size: var(--step-4); }
 
 /* Keep the photos crisp; all new motion is confined to type and controls. */
 .story-image img, .service-photo img, .gallery-item img { filter: none !important; }
+
+.hero .hero-title { font-size:clamp(44px,8vw,112px); max-width:12ch; }
