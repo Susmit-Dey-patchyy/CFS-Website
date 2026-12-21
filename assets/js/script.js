@@ -1,7 +1,7 @@
 const config = window.GYM_CONFIG;
 
 document.documentElement.style.setProperty('--accent', config.accent);
-document.querySelector('.hero-photo').style.backgroundImage=`url('${config.photos.hero}')`;
+
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const waUrl = message => `https://wa.me/${config.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(message)}`;
@@ -27,7 +27,6 @@ $('#socials').innerHTML=config.socials.map(s=>`<a href="${s.url}" target="_blank
 function applyWhatsApp(){ $$('.wa-link,.floating-wa').forEach(a=>{a.href=`https://wa.me/${config.agencyWhatsapp}?text=${encodeURIComponent(`CFS WEBSITE SAMPLE — ${a.dataset.message||'I would like to discuss buying or customizing this website.'}`)}`;a.target='_blank';a.rel='noopener noreferrer';}); }
 applyWhatsApp();
 $('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`CFS WEBSITE SAMPLE — Agency enquiry for ${config.agencyName}. Name: ${d.get('name')}. I would like to discuss: ${d.get('goal')}. Preferred contact time: ${d.get('time')}.${d.get('note')?` Note: ${d.get('note')}`:''}`;window.open(`https://wa.me/${config.agencyWhatsapp}?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');});
-
 // Compare control supports pointer, touch and keyboard via the native range input.
 const compare=$('#compare'), range=$('input[type="range"]',compare), compareBefore=$('.compare-before img',compare), compareAfter=$('.compare-after',compare), comparePairs=$$('[data-progress-pair]',compare);
 range.addEventListener('input',()=>compare.style.setProperty('--split',`${range.value}%`));
@@ -36,7 +35,7 @@ comparePairs.forEach(button=>button.addEventListener('click',()=>{const pair=con
 // Gallery filter and accessible modal lightbox.
 let activeGallery=config.gallery.map((_,i)=>i), lightIndex=0; const box=$('#lightbox'), boxImg=$('img',box), caption=$('figcaption',box);
 function showLight(i){lightIndex=(i+activeGallery.length)%activeGallery.length;const item=config.gallery[activeGallery[lightIndex]];boxImg.src=item.src;boxImg.alt=item.caption;caption.textContent=`${item.caption} · ${item.category}`;const next=config.gallery[activeGallery[(lightIndex+1)%activeGallery.length]],prev=config.gallery[activeGallery[(lightIndex-1+activeGallery.length)%activeGallery.length]];[next,prev].forEach(g=>{const im=new Image();im.src=g.src;});}
-$$('.filter').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter').forEach(b=>b.classList.toggle('active',b===btn));activeGallery=config.gallery.map((g,i)=>g.category===btn.dataset.filter||btn.dataset.filter==='All'?i:-1).filter(i=>i>=0);$$('.gallery-item').forEach(el=>{const show=activeGallery.includes(Number(el.dataset.index));el.classList.toggle('filter-hidden',!show);if(show)el.hidden=false;else setTimeout(()=>{el.hidden=true;},220);});$('#gallery-count').textContent=`${activeGallery.length} PHOTOS`;$('#gallery-count').removeAttribute('data-rolled');window.dispatchEvent(new CustomEvent('cfs:text-rendered',{detail:{root:$('#gallery-count')}})); }));
+$$('.filter').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter').forEach(b=>b.classList.toggle('active',b===btn));activeGallery=config.gallery.map((g,i)=>g.category===btn.dataset.filter||btn.dataset.filter==='All'?i:-1).filter(i=>i>=0);$$('.gallery-item').forEach(el=>{const show=activeGallery.includes(Number(el.dataset.index));el.classList.toggle('filter-hidden',!show);el.hidden=!show;});$('#gallery-count').textContent=`${activeGallery.length} PHOTOS`;$('#gallery-count').removeAttribute('data-rolled');window.dispatchEvent(new CustomEvent('cfs:text-rendered',{detail:{root:$('#gallery-count')}})); }));
 gallery.addEventListener('click',e=>{const item=e.target.closest('.gallery-item');if(!item)return;activeGallery=config.gallery.map((g,i)=>g.category===$('.filter.active').dataset.filter||$('.filter.active').dataset.filter==='All'?i:-1).filter(i=>i>=0);showLight(activeGallery.indexOf(Number(item.dataset.index)));box.showModal();$('.lightbox-close',box).focus();});
 $('.lightbox-close',box).addEventListener('click',()=>box.close());$('.lightbox-next',box).addEventListener('click',()=>showLight(lightIndex+1));$('.lightbox-prev',box).addEventListener('click',()=>showLight(lightIndex-1));box.addEventListener('click',e=>{if(e.target===box)box.close();});box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')showLight(lightIndex+1);if(e.key==='ArrowLeft')showLight(lightIndex-1);});
 let touchX=0;box.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>50)showLight(lightIndex+(dx<0?1:-1));},{passive:true});
@@ -45,8 +44,36 @@ let touchX=0;box.addEventListener('touchstart',e=>touchX=e.changedTouches[0].scr
 let quoteIndex=0;function renderQuote(){const card=$('.quote-card');card.classList.add('is-changing');const q=config.testimonials[quoteIndex];$('#quote-text').textContent=q.quote;$('#quote-name').textContent=q.name;$('#quote-meta').textContent=q.meta;$('#quote-count').textContent=`0${quoteIndex+1} / 0${config.testimonials.length}`;$('#quote-count').removeAttribute('data-rolled');window.dispatchEvent(new CustomEvent('cfs:text-rendered',{detail:{root:card}}));setTimeout(()=>card.classList.remove('is-changing'),180);}renderQuote();$('#quote-next').onclick=()=>{quoteIndex=(quoteIndex+1)%config.testimonials.length;renderQuote();};$('#quote-prev').onclick=()=>{quoteIndex=(quoteIndex-1+config.testimonials.length)%config.testimonials.length;renderQuote();};
 
 // Mobile navigation, scroll progress, active section and reveal effects.
-const menu=$('.menu'),nav=$('.nav');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open);});$$('.nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-const sections=$$('main section[id]'),navLinks=$$('.nav a[href^="#"]');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('.reveal',e.target).forEach((el,i)=>setTimeout(()=>{el.style.setProperty('--item-delay',`${i*75}ms`);el.classList.add('shown');},i*65));navLinks.forEach(a=>a.classList.toggle('current',a.hash===`#${e.target.id}`));moveNavIndicator(navLinks.find(a=>a.classList.contains('current')));}}),{threshold:.12});sections.forEach(s=>io.observe(s));}else $$('.reveal').forEach(el=>el.classList.add('shown'));
+const menu = $('.menu'), nav = $('.nav');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+matchMedia('(min-width:851px)').addEventListener('change', () => setMenu(false));
+const navLinks = $$('.nav a[href^="#"]');
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('shown');
+      reveal.unobserve(entry.target);
+    }
+  });
+  $$('.reveal').forEach(element => reveal.observe(element));
+  const activeSection = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.toggle('current', link.hash === '#' + entry.target.id));
+      moveNavIndicator(navLinks.find(link => link.classList.contains('current')));
+    }
+  }, {rootMargin:'0px 0px -65% 0px'});
+  $$('main section[id]').forEach(section => activeSection.observe(section));
+} else {
+  $$('.reveal').forEach(element => element.classList.add('shown'));
+}
+
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;$('.progress').style.transform=`scaleX(${max?scrollY/max:0})`;},{passive:true});
 // One short intro per tab session; no animation for reduced-motion users.
 try{if(sessionStorage.getItem('cfs-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('intro-done');else{sessionStorage.setItem('cfs-intro','1');setTimeout(()=>document.body.classList.add('intro-done'),850);}}catch{document.body.classList.add('intro-done');}
@@ -67,14 +94,11 @@ function moveNavIndicator(link){if(!link)return;const r=link.getBoundingClientRe
 navLinks.forEach(link=>{link.addEventListener('mouseenter',()=>moveNavIndicator(link));link.addEventListener('focus',()=>moveNavIndicator(link));});const activeLink=$('.nav .current')||navLinks[0];moveNavIndicator(activeLink);window.addEventListener('resize',()=>moveNavIndicator($('.nav .current')||navLinks[0]),{passive:true});
 
 // Mobile menu locks background scroll and returns focus to its trigger.
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';document.body.classList.toggle('menu-open',open);if(!open)navLinks[0]?.focus({preventScroll:true});});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menu.click();menu.focus();}});
 
 // Hide the compact header on downward scroll; reveal it on upward scroll.
 let lastY=scrollY,scrollRaf=0;window.addEventListener('scroll',()=>{if(scrollRaf)return;scrollRaf=requestAnimationFrame(()=>{const y=scrollY,delta=y-lastY;$('.header').classList.toggle('is-compact',y>90);if(y>180&&delta>5&&!document.body.classList.contains('menu-open'))$('.header').classList.add('is-away');else if(delta< -3||y<120) $('.header').classList.remove('is-away');lastY=y;scrollRaf=0;});},{passive:true});
-
-// First-view slider demonstration; skipped once touched, focused, or with reduced motion.
-let sliderTouched=false;['pointerdown','touchstart','focusin','input'].forEach(type=>range.addEventListener(type,()=>{sliderTouched=true;compare.classList.remove('demo-sweep');},{once:true,passive:true}));if(motionOK&&'IntersectionObserver'in window){const sliderObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!sliderTouched){compare.classList.add('demo-sweep');setTimeout(()=>compare.classList.remove('demo-sweep'),1900);sliderObserver.disconnect();}},{threshold:.55});sliderObserver.observe(compare);}
 
 // FAQ state is reflected for assistive technology.
 $$('.faq details').forEach(item=>{item.querySelector('summary').setAttribute('aria-expanded',item.open);item.addEventListener('toggle',()=>item.querySelector('summary').setAttribute('aria-expanded',item.open));});
@@ -88,5 +112,14 @@ $$('img').forEach(img=>{img.classList.add('image-loading');const ready=()=>img.c
 // Pointer parallax is tiny and limited to the hero/story image on capable desktops.
 if(finePointer&&motionOK){let parallaxFrame=0;const hero=$('.hero'),heroPhoto=$('.hero-photo');hero.addEventListener('pointermove',e=>{if(parallaxFrame)return;parallaxFrame=requestAnimationFrame(()=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;heroPhoto.style.setProperty('--px',`${x*-7}px`);heroPhoto.style.setProperty('--py',`${y*-5}px`);parallaxFrame=0;});},{passive:true});$('.story-image').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--story-x',`${(e.clientX-r.left-r.width/2)*.012}px`);});$('.story-image').addEventListener('pointerleave',e=>e.currentTarget.style.removeProperty('--story-x'));}
 
-// Hide the floating preview contact over the footer and modal/menu surfaces.
+// Keep the floating gym contact clear of the footer and modal/menu surfaces.
 if('IntersectionObserver'in window){const footerObserver=new IntersectionObserver(entries=>document.body.classList.toggle('footer-visible',entries.some(entry=>entry.isIntersecting)),{threshold:.08});footerObserver.observe($('.footer'));}
+function trackContact(method) {
+  if (typeof window.gtag === 'function') window.gtag('event','contact',{method});
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  if (link.hostname === 'wa.me') trackContact('whatsapp');
+  if (link.protocol === 'tel:') trackContact('call');
+});

@@ -1,10 +1,17 @@
 // Gym details live here. During this sample preview, contact actions reach the agency.
 window.GYM_CONFIG = {
-  accent: '#f15a40', logo: 'assets/images/cfs-logo.png', currency: '₹', fullName: 'Crossfit Fitness Studio', shortName: 'CFS', tagline: 'A friendly neighbourhood training space in Boral, Kolkata. Build strength, move better, and find a routine that feels right for you.',
+  accent: '#f15a40', logo: 'assets/images/cfs-logo.webp', currency: '₹', fullName: 'CrossFit Fitness Studio', shortName: 'CFS', tagline: 'A friendly neighbourhood training space in Boral, Kolkata. Build strength, move better, and find a routine that feels right for you.',
   whatsapp: '918479831886', phone: '+91 84798 31886', email: '', agencyName: 'OPAQUE pvt ltd', agencyPhone: '+91 84798 31886', agencyWhatsapp: '918479831886', admissionFee: 400, address: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', location: 'Boral · Kolkata', mapQuery: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', mapLink: 'https://maps.app.goo.gl/LdoFs2WdURqgmEk9A',
   ownerName: 'Radeep Dutta', ownerTitle: 'Founder & Head Coach', ownerStory: 'I started this studio to make good coaching feel personal and welcoming. Whether this is your first week or your hundredth, we meet you where you are and help you move forward at your own pace.',
-  hours: [['Morning','6:30 am – 12:30 pm'],['Evening','5:00 pm – 10:00 pm']], hoursShort: 'Morning · 6:30am–12:30pm\nEvening · 5pm–10pm',
-  photos: { hero:'assets/images/gallery/studio-floor.jpg', owner:'assets/images/people/owner-portrait.jpg', before:'assets/images/people/progress-2022.jpg', after:'assets/images/people/progress-2025.jpg' },
+  postalAddress: {streetAddress:'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral',addressLocality:'Kolkata',addressRegion:'West Bengal',postalCode:'700084',addressCountry:'IN'},
+  siteUrl: 'https://cfs-website-nine.vercel.app/',
+  description: 'Train at CrossFit Fitness Studio in Boral, Kolkata. Explore gym memberships, see opening hours and book a trial session on WhatsApp.',
+  areaServed: ['Boral', 'Garia', 'Kolkata'],
+  openingDays: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+  sessions: [{label:'Morning', opens:'06:30', closes:'12:30'}, {label:'Evening', opens:'17:00', closes:'22:00'}],
+  verification: '', // Optional Search Console token
+  ga4: '', // Optional GA4 measurement ID
+  photos: { hero:'assets/images/gallery/studio-floor.webp', heroSmall:'assets/images/gallery/studio-floor-small.webp', owner:'assets/images/people/owner-portrait.jpg', before:'assets/images/people/progress-2022.jpg', after:'assets/images/people/progress-2025.jpg' },
   progressPairs: [
     {before:'assets/images/people/progress-2022.jpg',after:'assets/images/people/progress-2025.jpg',beforeLabel:'2022',afterLabel:'2025',beforeAlt:'Member progress photo from 2022',afterAlt:'Member progress photo from 2025'},
     {before:'assets/images/people/progress-2021.jpg',after:'assets/images/people/progress-2023.jpg',beforeLabel:'2021',afterLabel:'2023',beforeAlt:'Member progress photo from 2021',afterAlt:'Member progress photo from 2023'},
@@ -43,7 +50,7 @@ window.GYM_CONFIG = {
   plans: [
     {name:'Monthly',price:600,period:'/ month',feeNote:'First month: ₹1,000 including ₹400 one-time admission. Then ₹600/month.',features:['Gym access','One-time admission fee ₹400','₹600/month from month two'],message:'I’m interested in the Monthly membership. Please confirm: ₹400 one-time admission + ₹600 first month (₹1,000 total), then ₹600/month.'},
     {name:'Quarterly',price:1800,period:'/ 3 months',popular:true,feeNote:'No admission fee. Pay ₹1,800 for 3 months.',features:['3 months gym access','No admission fee','Ask us about renewal'],message:'I’m interested in the Quarterly membership at ₹1,800 for 3 months. I understand there is no admission fee.'},
-    {name:'Annual',price:4500,period:'/ year',feeNote:'No admission fee. Pay ₹4,500 for 12 months.',features:['12 months gym access','No admission fee','Ask us about renewal'],message:'I’m interested in the Annual membership at ₹4,500 for 12 months. I understand there is no admission fee.'}
+    {name:'Annual',price:6000,period:'/ year',feeNote:'No admission fee. Durga Puja special: ₹4,500 during Puja.',features:['12 months gym access','No admission fee','₹4,500 Durga Puja special'],message:'I’m interested in the Annual membership. The regular price is ₹6,000, and I’d like to ask about the ₹4,500 Durga Puja special. Please confirm the offer details.'}
   ],
   faq: [
     {q:'Can I try a session before joining?',a:'Yes. Message us on WhatsApp and we’ll help you book an introductory session.'},
@@ -51,5 +58,5 @@ window.GYM_CONFIG = {
     {q:'Can I pause my membership?',a:'Pause options depend on your membership plan. Ask our team before you join.'},
     {q:'What should I bring?',a:'Wear comfortable training clothes, bring water, and arrive a few minutes early.'},
     {q:'Are sessions suitable for beginners?',a:'Yes. Coaches can scale movements and loads to suit your experience and ability.'}
-  ], socials: [{name:'Instagram',url:'https://instagram.com/'},{name:'Facebook',url:'https://facebook.com/'}]
+  ], socials: [{name:'Instagram',url:'https://www.instagram.com/rajdiv_fitness/'}]
 };

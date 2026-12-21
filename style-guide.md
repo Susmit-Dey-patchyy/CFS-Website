@@ -1,6 +1,6 @@
-# CFS Sample Website — UI Style Guide
+# CFS Website — UI Style Guide
 
-This guide describes the current sample website. The stylesheet is the source of truth if a value changes.
+This guide describes the CrossFit Fitness Studio website. The stylesheet is the source of truth if a value changes.
 
 ## Brand colors
 
@@ -19,7 +19,7 @@ The visual finish uses restrained gradients, fine borders, translucent overlays,
 
 - **Headlines and display text:** Oswald, with an Impact/Arial fallback. Headlines are uppercase, tightly spaced, and fluidly sized with `clamp()`.
 - **Body and interface:** Manrope, with an Arial fallback.
-- **Small labels:** Space Mono for selected category and preview labels.
+- **Small labels:** Space Mono for selected category and detail labels.
 - The web fonts load from Google Fonts. System fallbacks keep the page readable if the font service is unavailable.
 
 ## Layout and image treatment
@@ -27,14 +27,14 @@ The visual finish uses restrained gradients, fine borders, translucent overlays,
 - Content width is capped at 1160 px, expanding to 1440 px on screens at least 1600 px wide.
 - Main spacing uses fluid padding; cards use grid layouts that collapse as the viewport narrows.
 - Breakpoints in the main stylesheet: 950 px, 700 px, 430 px, and 1600 px.
-- The gallery uses responsive columns and keeps each source image's natural proportions. Service cards use consistent image frames. The comparison slider follows the selected source image's dimensions.
+- The gallery uses responsive columns and keeps each source image's natural proportions. Service cards use consistent image frames. The comparison slider uses a consistent 2:3 portrait frame.
 - The hero uses a landscape background image with a dark readability overlay and a mobile-specific position adjustment.
 
 ## Motion and interaction
 
 - A brief CFS intro, scroll reveals, a progress bar, ticker, active navigation state, and selected hover/focus responses add movement.
 - Animation is reduced or removed when the visitor enables `prefers-reduced-motion`.
-- The sample watermark and preview banner remain visible while this is a demo.
+- The site keeps motion restrained and removes animation for visitors who prefer reduced motion.
 
 ## Editing the system
 

@@ -38,7 +38,7 @@ h2 { font-size: var(--step-4); }
 .service-info p, .plan li, .faq details p, .plan-note, .contact-form small { font-size: 13px; line-height: 1.65; }
 .service-info .arrow-link, .plan .button { font-size: 11px; }
 .filter, .gallery-item > span, .review-badge span, .quote-person, .contact-form label, .contact-form input, .contact-form select, .contact-form textarea, .footer-main > div > a:not(.brand) { font-size: 13px; }
-.popular-tag, .footer-main > div > b, .footer-bottom, .sample-watermark, .intro::after { font-size: 10px; }
+.popular-tag, .footer-main > div > b, .footer-bottom, .intro::after { font-size: 10px; }
 .quote-person span, .owner span { font-size: 12px; }
 .plan-name { font-size: 26px; }
 .price, #quote-count, #gallery-count, .hours b, .footer-bottom { font-variant-numeric: tabular-nums lining-nums; }
@@ -109,8 +109,7 @@ h2 { font-size: var(--step-4); }
 /* Readable start/end states for reduced motion, coarse pointers and old browsers. */
 .ticker div { animation-name: ticker-seamless; }
 .ticker div { font-size: 12px; }
-.preview-banner, .preview-banner a { font-size: 12px; }
-.sample-watermark, .intro::after { font-size: 10px; }
+.intro::after { font-size: 10px; }
 .ticker-phrase { display: inline-block; color: #fff; }
 .ticker-phrase.outline { color: transparent; -webkit-text-stroke: 1px #fff; paint-order: stroke fill; }
 @keyframes ticker-seamless { to { transform: translateX(-50%); } }
@@ -126,7 +125,7 @@ h2 { font-size: var(--step-4); }
 .reading-light { transition: color 500ms var(--type-ease), text-shadow 500ms var(--type-ease); }
 .reading-light.in-reading { color: var(--warm-white, #f3eee5); text-shadow: 0 0 22px #f3eee51a; }
 
-/* Use the supplied Crossfit Fitness Studio mark in both brand positions. */
+/* Use the supplied CrossFit Fitness Studio mark in both brand positions. */
 .brand-logo { display: block; width: min(190px, 38vw); height: 72px; object-fit: contain; object-position: left center; }
 .footer .brand-logo { width: 220px; height: 100px; }
 
@@ -173,3 +172,5 @@ h2 { font-size: var(--step-4); }
 
 /* Keep the photos crisp; all new motion is confined to type and controls. */
 .story-image img, .service-photo img, .gallery-item img { filter: none !important; }
+
+.hero .hero-title { font-size:clamp(44px,8vw,112px); max-width:12ch; }
