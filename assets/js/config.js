@@ -1,7 +1,7 @@
-// Gym details live here. During this sample preview, contact actions reach the web developer.
+// Gym details live here. During this sample preview, contact actions reach the agency.
 window.GYM_CONFIG = {
   accent: '#f15a40', logo: 'assets/images/cfs-logo.png', currency: '₹', fullName: 'Crossfit Fitness Studio', shortName: 'CFS', tagline: 'A friendly neighbourhood training space in Boral, Kolkata. Build strength, move better, and find a routine that feels right for you.',
-  whatsapp: '919007801474', phone: '+91 90078 01474', email: 'susmitdey047@gmail.com', admissionFee: 400, address: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', location: 'Boral · Kolkata', mapQuery: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', mapLink: 'https://maps.app.goo.gl/LdoFs2WdURqgmEk9A',
+  whatsapp: '918479831886', phone: '+91 84798 31886', email: '', agencyName: 'OPAQUE pvt ltd', agencyPhone: '+91 84798 31886', agencyWhatsapp: '918479831886', admissionFee: 400, address: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', location: 'Boral · Kolkata', mapQuery: 'Park, A/1 GARIA Dj Vata, Tripura Sundari Rd, Boral, Kolkata, West Bengal 700084', mapLink: 'https://maps.app.goo.gl/LdoFs2WdURqgmEk9A',
   ownerName: 'Radeep Dutta', ownerTitle: 'Founder & Head Coach', ownerStory: 'I started this studio to make good coaching feel personal and welcoming. Whether this is your first week or your hundredth, we meet you where you are and help you move forward at your own pace.',
   hours: [['Morning','6:30 am – 12:30 pm'],['Evening','5:00 pm – 10:00 pm']], hoursShort: 'Morning · 6:30am–12:30pm\nEvening · 5pm–10pm',
   photos: { hero:'assets/images/gallery/studio-floor.jpg', owner:'assets/images/people/owner-portrait.jpg', before:'assets/images/people/progress-2022.jpg', after:'assets/images/people/progress-2025.jpg' },

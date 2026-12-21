@@ -9,9 +9,10 @@ const waUrl = message => `https://wa.me/${config.whatsapp.replace(/\D/g,'')}?tex
 $$('[data-gym]').forEach(el => { const key=el.dataset.gym; if(config[key]!==undefined) el.textContent=config[key]; });
 $$('[data-photo]').forEach(el => { const src=config.photos[el.dataset.photo]; if(src) el.src=src; });
 $$('[data-logo]').forEach(el => { el.src=config.logo; el.alt=config.fullName; });
-$$('[data-contact="phone"]').forEach(el => { el.href=`tel:${config.phone.replace(/\s/g,'')}`; el.textContent=`Call web developer: ${config.phone}`; });
-$$('[data-contact="email"]').forEach(el => { el.href=`mailto:${config.email}`; el.textContent=`Email web developer: ${config.email}`; });
-$$('[data-dev-link]').forEach(el=>{el.href=`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hi, I am reviewing the CFS gym website sample. I would like to discuss buying or customizing this website.')}`;el.target='_blank';el.rel='noopener noreferrer';});
+$$('[data-contact="phone"]').forEach(el => { el.href=`tel:${config.agencyPhone.replace(/\s/g,'')}`; el.textContent=`Call ${config.agencyName}: ${config.agencyPhone}`; });
+$$('[data-dev-link]').forEach(el=>{el.textContent=`Contact ${config.agencyName} about this sample ↗`;el.href=`https://wa.me/${config.agencyWhatsapp}?text=${encodeURIComponent('Hi, I am reviewing the CFS gym website sample and would like to discuss this website with OPAQUE pvt ltd.')}`;el.target='_blank';el.rel='noopener noreferrer';});
+const previewNote=$('.preview-banner span');if(previewNote)previewNote.innerHTML='<b>WEBSITE SAMPLE</b> · Gym details and member stories are shown for owner review. Enquiries go to the agency.';
+$$('*').forEach(el=>{if(el.children.length===0&&el.textContent.includes('web developer'))el.textContent=el.textContent.replaceAll('web developer',config.agencyName);});
 $$('[data-directions]').forEach(el => el.href=config.mapLink||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config.mapQuery)}`);
 const map=$('[data-map]'); map.src=`https://www.google.com/maps?q=${encodeURIComponent(config.mapQuery)}&output=embed`;
 $('#year').textContent=new Date().getFullYear();
@@ -23,9 +24,9 @@ $('#plans').innerHTML=config.plans.map(p=>`<article class="plan reveal ${p.popul
 $('#faq').innerHTML=config.faq.map((f,i)=>`<details id="faq-${i+1}" ${i===0?'open':''}><summary aria-controls="faq-answer-${i+1}" aria-expanded="${i===0}">${f.q}<span aria-hidden="true">+</span></summary><div class="faq-answer" id="faq-answer-${i+1}"><p data-type="words">${f.a}</p></div></details>`).join('');
 $('#hours').innerHTML=`<p class="hours-title">OPENING HOURS</p>${config.hours.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}`;
 $('#socials').innerHTML=config.socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a>`).join('');
-function applyWhatsApp(){ $$('.wa-link,.floating-wa').forEach(a=>{a.href=waUrl(`CFS website sample enquiry: ${a.dataset.message||'I would like to discuss buying or customizing this website.'}`);a.target='_blank';a.rel='noopener noreferrer';}); }
+function applyWhatsApp(){ $$('.wa-link,.floating-wa').forEach(a=>{a.href=`https://wa.me/${config.agencyWhatsapp}?text=${encodeURIComponent(`CFS WEBSITE SAMPLE — ${a.dataset.message||'I would like to discuss buying or customizing this website.'}`)}`;a.target='_blank';a.rel='noopener noreferrer';}); }
 applyWhatsApp();
-$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`CFS WEBSITE SAMPLE — Web developer enquiry. Name: ${d.get('name')}. I would like to discuss: ${d.get('goal')}. Preferred contact time: ${d.get('time')}.${d.get('note')?` Note: ${d.get('note')}`:''}`;window.open(waUrl(msg),'_blank','noopener,noreferrer');});
+$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`CFS WEBSITE SAMPLE — Agency enquiry for ${config.agencyName}. Name: ${d.get('name')}. I would like to discuss: ${d.get('goal')}. Preferred contact time: ${d.get('time')}.${d.get('note')?` Note: ${d.get('note')}`:''}`;window.open(`https://wa.me/${config.agencyWhatsapp}?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');});
 
 // Compare control supports pointer, touch and keyboard via the native range input.
 const compare=$('#compare'), range=$('input[type="range"]',compare), compareBefore=$('.compare-before img',compare), compareAfter=$('.compare-after',compare), comparePairs=$$('[data-progress-pair]',compare);
