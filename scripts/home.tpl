@@ -320,10 +320,7 @@
 </div>
 </footer>
 <a class="floating-wa" data-message="Hi! I'd like to learn more about joining." href="#contact" aria-label="Enquire on WhatsApp">
-<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-<path class="whatsapp-mark-ring" d="M16 3.5A12 12 0 0 0 5.6 21.48L4 28l6.68-1.72A12 12 0 1 0 16 3.5Z"/>
-<path class="whatsapp-mark-phone" d="M10.2 9.2c-.4-.7-1.1-.8-1.6-.4l-.8.7c-.7.7-.6 2.1.1 3.8 1.5 1.4 3.5 2.7 5.1 3.2 1.5.5 2.7.2 3.2-.5l.6-.9-.4-1.5-2.5-1.8-1.3 0-1.2 1a10.9 10.9 0 0 1-4.4-4.4l1-1.2z"/>
-</svg>
+<img src="assets/images/whatsapp-logo.png" alt="" decoding="async">
 </a>
 <dialog class="lightbox" id="lightbox">
 <button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button>
